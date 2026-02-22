@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOKSKY · personal library</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>BOOKSKY</h1>
+        <div class="nav-actions">
+            <!-- filter / category group -->
+            <div class="filter-group">
+                <button id="filter-all" class="active-filter">All</button>
+                <button id="filter-fav">❤️ Favorites</button>
+                <select id="category-filter">
+                    <option value="all">Categories (all)</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Emotional">Emotional</option>
+                    <option value="Self-help">Self-help</option>
+                    <option value="Fantasy">Fantasy</option>
+                </select>
+            </div>
+            <!-- search by title -->
+            <div class="search-area">
+                <input type="text" id="search-title" placeholder="🔍 search by title...">
+                <select id="sort-select">
+                    <option value="title">Sort by title</option>
+                    <option value="author">Sort by author</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="book-container-main"></div>
+
+    <!-- + button -->
+    <button id="addpopup" class="addbutton">+</button>
+
+    <!-- ADD BOOK POPUP (with category + link) -->
+    <div class="popup-over-line" id="add-popup-overlay">
+        <div class="popup-box" id="add-popup-box">
+            <h2>Add New Book <span style="color:black;">*required</span></h2>
+            <form id="add-form">
+                <input type="text" placeholder="Book Title *" id="book-title-input" required>
+                <input type="text" placeholder="Book Author *" id="book-author-input" required>
+                <textarea placeholder="Short Description *" id="book-description" required></textarea>
+                
+                <select id="book-category">
+                    <option value="">-- Category (optional) --</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Emotional">Emotional</option>
+                    <option value="Self-help">Self-help</option>
+                    <option value="Fantasy">Fantasy</option>
+                </select>
+
+                <input type="url" placeholder="Online link (optional)" id="book-link">
+
+                <div class="flex-row">
+                    <button type="button" id="addbook">SAVE</button>
+                    <button type="button" id="cancelbook">CANCEL</button>
+                </div>
+                <small><span class="required-star">*</span> required fields</small>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT POPUP (identical structure) -->
+    <div class="edit-popup-overlay" id="edit-popup-overlay">
+        <div class="edit-popup-box" id="edit-popup-box">
+            <h2>Edit Book</h2>
+            <form id="edit-form">
+                <input type="text" placeholder="Title *" id="edit-title" required>
+                <input type="text" placeholder="Author *" id="edit-author" required>
+                <textarea placeholder="Description *" id="edit-description" required></textarea>
+                <select id="edit-category">
+                    <option value="">-- Category (optional) --</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Emotional">Emotional</option>
+                    <option value="Self-help">Self-help</option>
+                    <option value="Fantasy">Fantasy</option>
+                </select>
+                <input type="url" placeholder="Online link (optional)" id="edit-link">
+                <div class="flex-row">
+                    <button type="button" id="save-edit-btn">SAVE</button>
+                    <button type="button" id="cancel-edit-btn">CANCEL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>
